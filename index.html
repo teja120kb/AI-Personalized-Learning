@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Personalized Learning</title>
+<style>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to right, #e6f0ff, #ffffff);
+  margin: 0; padding: 0;
+  text-align: center;
+}
+header {
+  background-color: #3B82F6;
+  color: white;
+  padding: 15px 0;
+  font-size: 1.5em;
+  font-weight: bold;
+}
+.container {
+  max-width: 900px;
+  margin: 30px auto;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 20px;
+}
+button {
+  background: #3B82F6;
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  margin: 8px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1em;
+}
+button:hover { background: #2563EB; }
+
+.hidden { display: none; }
+#chatbox {
+  background: #f3f4f6;
+  padding: 10px;
+  border-radius: 10px;
+  text-align: left;
+  height: 300px;
+  overflow-y: auto;
+}
+.message { margin: 5px; padding: 8px; border-radius: 8px; max-width: 75%; }
+.user { background: #dbeafe; margin-left: auto; }
+.bot { background: #e5e7eb; margin-right: auto; }
+input, select {
+  padding: 10px; margin: 10px; width: 60%;
+  border: 1px solid #ccc; border-radius: 8px;
+}
+</style>
+</head>
+<body>
+
+<header>🤖 AI Personalized Learning</header>
+
+<div class="container" id="login-page">
+  <h2>Welcome to AI Personalized Learning</h2>
+  <p>Login as Student or Teacher to begin</p>
+  <input type="text" id="name" placeholder="Enter your name" required><br>
+  <select id="role">
+    <option value="student">Student</option>
+    <option value="teacher">Teacher</option>
+  </select><br>
+  <button onclick="login()">Login</button>
+</div>
+
+<div class="container hidden" id="dashboard">
+  <h2 id="welcome"></h2>
+  <button onclick="openPage('chat')">💬 AI Tutor Chat</button>
+  <button onclick="openPage('progress')">📈 Progress Tracker</button>
+  <button onclick="openPage('recommend')">🎯 AI Recommendations</button>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<div class="container hidden" id="chat">
+  <h2>AI Tutor Chatbot</h2>
+  <div id="chatbox"></div>
+  <input type="text" id="userInput" placeholder="Ask something...">
+  <button onclick="sendMessage()">Send</button>
+  <button onclick="goBack()">Back</button>
+</div>
+
+<div class="container hidden" id="progress">
+  <h2>Your Progress</h2>
+  <p><b>Math:</b> 80% 📊</p>
+  <p><b>Science:</b> 72% 📊</p>
+  <p><b>English:</b> 90% 📊</p>
+  <p><b>Overall Average:</b> <span id="avg">81%</span></p>
+  <button onclick="goBack()">Back</button>
+</div>
+
+<div class="container hidden" id="recommend">
+  <h2>AI Recommendations</h2>
+  <p id="ai-suggest">Based on your progress, focus on Science for improvement!</p>
+  <button onclick="goBack()">Back</button>
+</div>
+
+<script>
+function login() {
+  const name = document.getElementById("name").value;
+  const role = document.getElementById("role").value;
+  if (!name) return alert("Enter your name!");
+  localStorage.setItem("user", JSON.stringify({ name, role }));
+  document.getElementById("login-page").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+  document.getElementById("welcome").innerText = `Hello ${name} (${role}) 👋`;
+}
+
+function logout() {
+  localStorage.removeItem("user");
+  window.location.reload();
+}
+
+function openPage(page) {
+  document.querySelectorAll(".container").forEach(c => c.classList.add("hidden"));
+  document.getElementById(page).classList.remove("hidden");
+}
+
+function goBack() {
+  document.querySelectorAll(".container").forEach(c => c.classList.add("hidden"));
+  document.getElementById("dashboard").classList.remove("hidden");
+}
+
+// --- Simple AI chatbot ---
+function sendMessage() {
+  const input = document.getElementById("userInput").value;
+  if (!input.trim()) return;
+  const box = document.getElementById("chatbox");
+  box.innerHTML += `<div class='message user'>${input}</div>`;
+  document.getElementById("userInput").value = "";
+  setTimeout(() => {
+    const reply = getAIResponse(input);
+    box.innerHTML += `<div class='message bot'>${reply}</div>`;
+    box.scrollTop = box.scrollHeight;
+  }, 500);
+}
+
+function getAIResponse(input) {
+  input = input.toLowerCase();
+  if (input.includes("newton")) return "Newton’s Laws describe motion and force — start with the first law: Inertia!";
+  if (input.includes("math")) return "In math, practice solving at least 5 problems daily.";
+  if (input.includes("science")) return "Focus on concepts before memorizing definitions!";
+  if (input.includes("motivate")) return "Keep learning, even small progress daily adds up! 💪";
+  return "That's interesting! Could you ask about a subject or study topic?";
+}
+</script>
+</body>
+</html>
